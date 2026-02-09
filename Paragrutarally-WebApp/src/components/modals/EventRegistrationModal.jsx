@@ -7,6 +7,7 @@ import {
 import { getKidsByParent } from '../../services/kidService';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePermissions } from '../../hooks/usePermissions';
+import { SHIRT_SIZES } from '../../utils/constants';
 import {
     IconX as X,
     IconCheck as Check,
@@ -51,9 +52,6 @@ const EventRegistrationModal = ({
     const [userKids, setUserKids] = useState([]);
     const [selectedKids, setSelectedKids] = useState([]);
     const [needsDeclaration, setNeedsDeclaration] = useState(false);
-
-    // Shirt sizes options
-    const shirtSizes = ['2', '4', '6', '8', '10', '12', '14', '16', '18', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL'];
 
     // Load user's kids if parent
     useEffect(() => {
@@ -581,7 +579,7 @@ const EventRegistrationModal = ({
                                                             onChange={(e) => handleShirtChange(index, e.target.value)}
                                                         >
                                                             <option value="">{t('forms.selectSize', 'Select Size')}</option>
-                                                            {shirtSizes.map(shirtSize => (
+                                                            {SHIRT_SIZES.map(shirtSize => (
                                                                 <option key={shirtSize} value={shirtSize}>
                                                                     {shirtSize}
                                                                 </option>
@@ -604,7 +602,7 @@ const EventRegistrationModal = ({
                                                             onChange={(e) => handleShirtChange(index, e.target.value, true)}
                                                         >
                                                             <option value="">{t('forms.selectSize', 'Select Size')}</option>
-                                                            {shirtSizes.map(shirtSize => (
+                                                            {SHIRT_SIZES.map(shirtSize => (
                                                                 <option key={shirtSize} value={shirtSize}>
                                                                     {shirtSize}
                                                                 </option>
